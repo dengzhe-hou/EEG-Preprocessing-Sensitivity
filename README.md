@@ -1,18 +1,30 @@
 # Same Brain, Different Prediction
 
-**How Preprocessing Choices Undermine EEG Decoding Reliability**
+Measuring Preprocessing Sensitivity in EEG Decoding
 
-## Key Finding
+This repository holds the code of an earlier version of this study (arXiv:2605.07212). It does not reproduce the tables of the current manuscript. The headline numbers of that earlier version and its regularizer, NA-PGI, are not claims of the current manuscript. The earlier code is kept as it was under the tag `earlier-version-2026-05`.
 
-Up to **42% of EEG trial-level predictions flip** when only the preprocessing pipeline changes — the model, data, and labels remain identical. This variability is invisible to standard uncertainty methods (softmax entropy, MC Dropout).
+## The question
 
-## Contributions
+Average accuracy does not show whether preprocessing choices change the prediction for an individual EEG trial. The current manuscript trains and tests the released EEGNet implementation under matched preprocessing configurations across seven datasets and four paradigms, and it compares disagreement between configurations with disagreement between training seeds.
 
-1. **Factorial analysis**: A Walsh–Hadamard decomposition of the 2⁷ pipeline space reveals that preprocessing sensitivity is predominantly additive across six datasets and four EEG paradigms.
-2. **Preprocessing Uncertainty (PU)**: A per-trial diagnostic that quantifies pipeline disagreement, complementary to model-based confidence.
-3. **NA-PGI**: A graph-structured regularizer with logit-variance normalization and adaptive λ scaling that reduces CFR by up to 35% with a single hyperparameter (λ=1).
+## Current results
 
-## Project Structure
+Across nine settings, disagreement between configurations exceeds the seed baseline by 0.25 to 7.32 percentage points. Simultaneous 95% confidence intervals are above zero in six settings. They include zero for BCI-IV-2b and both SEED-IV normalizations, and SEED-IV decoding is near chance.
+
+A compact convolutional network over 64 configurations on six datasets gives 1.76 to 7.21 percentage points, with all intervals above zero.
+
+For a fixed EEGNet tested under the same 64 configurations, Preprocessing Uncertainty (PU), the disagreement across four probe configurations, identifies trials whose predictions change under held-out configurations better than entropy in eight of nine settings. It detects prediction errors worse than entropy in all nine.
+
+## Code for the current manuscript
+
+Code and configurations for the current analyses, the Lee2019 trial list, and the BCI-IV-2a allocation list are provided to reviewers. After acceptance they will be archived publicly with per-trial predictions under a persistent identifier, except data restricted by the SEED-IV license.
+
+## Code in this repository
+
+Everything below describes the earlier code, which is unchanged.
+
+### Project structure
 
 ```
 src/
@@ -31,7 +43,7 @@ scripts/
 └── validate_additivity.py  # Greedy vs oracle validation
 ```
 
-## Datasets
+### Datasets
 
 | Dataset | Task | Classes | Channels | Source |
 |---------|------|---------|----------|--------|
@@ -42,7 +54,7 @@ scripts/
 | Lee2019-ERP | P300 (ERP) | 2 | 62 | MOABB |
 | SEED-IV | Emotion | 4 | 62 | BCMI |
 
-## Quick Start
+### Quick start
 
 ```bash
 # Install dependencies
