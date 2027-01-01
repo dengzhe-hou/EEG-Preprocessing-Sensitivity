@@ -81,4 +81,4 @@ python scripts/analyze_extensions.py
 
 ## License
 
-MIT
+The [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) applies only to Dengzhe Hou’s original software in this revision and subsequent revisions carrying this notice. Earlier releases and snapshots retain their original terms. This notice excludes joint works, third-party material and separately licensed files.
